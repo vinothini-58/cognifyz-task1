@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognifyz Internship</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --blue: #1a56ff;
+    --blue-dark: #0a2db5;
+    --ink: #0d0d1a;
+    --muted: #5a5a72;
+    --surface: #f4f4ff;
+    --white: #ffffff;
+    --accent: #ff4f5e;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ink);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--blue);
+    z-index: 999;
+    width: 0%;
+    transition: width 0.1s;
+  }
+
+  
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(13,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(255,255,255,0.08);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: 0.04em; color: var(--white);
+  }
+  .nav-logo span { color: var(--blue); }
+
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a {
+    font-size: 0.85rem; color: rgba(255,255,255,0.6);
+    text-decoration: none; transition: color 0.2s; cursor: pointer;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--blue); color: #fff; border: none;
+    padding: 0.5rem 1.2rem; border-radius: 99px;
+    font-size: 0.85rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--blue-dark); transform: scale(1.04); }
+
+
+  .hero {
+    min-height: 90vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center; padding: 4rem 2rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 40%, #1a56ff22 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, #ff4f5e11 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,86,255,0.15);
+    border: 0.5px solid rgba(26,86,255,0.4);
+    color: #7ba3ff; font-size: 0.78rem; letter-spacing: 0.08em;
+    padding: 5px 14px; border-radius: 99px;
+    margin-bottom: 1.5rem; position: relative; z-index: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: #7ba3ff; border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.02em;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s 0.1s ease both;
+    max-width: 700px;
+  }
+  .hero h1 span { color: var(--blue); }
+
+  .hero-sub {
+    margin-top: 1.2rem; font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px; line-height: 1.7;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; margin-top: 2rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--blue); color: #fff; border: none;
+    padding: 0.8rem 1.8rem; border-radius: 99px; font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,86,255,0.4);
+  }
+
+  .btn-secondary {
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    padding: 0.8rem 1.8rem; border-radius: 99px; font-size: 0.95rem;
+    font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.5);
+    color: #fff; transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    position: relative; z-index: 1;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--white);
+  }
+  .stat-l {
+    font-size: 0.78rem; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.05em; margin-top: 2px;
+  }
+  .stat-div { width: 0.5px; background: rgba(255,255,255,0.12); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  
+  .divider {
+    height: 0.5px;
+    background: rgba(255,255,255,0.06);
+    margin: 0 2rem;
+  }
+
+  
+  .split {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center; padding: 4rem 2rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.14em;
+    color: var(--blue); font-weight: 500;
+    margin-bottom: 0.5rem; text-transform: uppercase;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 800; line-height: 1.2; max-width: 400px;
+  }
+
+  .about-text p {
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8; margin-top: 1rem; font-size: 0.95rem;
+  }
+
+  .duration-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 1rem 1.2rem; margin-top: 1.5rem;
+  }
+
+  .dur-n {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: var(--white);
+  }
+  .dur-l { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+
+  .dur-divider {
+    width: 0.5px; background: rgba(255,255,255,0.1);
+    margin: 0 12px; align-self: stretch;
+  }
+
+  
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .tl-item { display: flex; gap: 1rem; position: relative; }
+
+  .tl-left { display: flex; flex-direction: column; align-items: center; }
+
+  .tl-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--blue); flex-shrink: 0; margin-top: 4px;
+  }
+
+  .tl-line {
+    width: 0.5px; flex: 1;
+    background: rgba(26,86,255,0.25); min-height: 24px;
+  }
+  .tl-item:last-child .tl-line { display: none; }
+
+  .tl-content { padding-bottom: 1.2rem; }
+
+  .tl-month {
+    font-size: 0.72rem; color: rgba(26,86,255,0.8);
+    letter-spacing: 0.1em; font-weight: 500;
+  }
+
+  .tl-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; font-weight: 700; margin-top: 2px;
+  }
+
+  .tl-desc { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+  
+  .section { padding: 4rem 2rem; }
+
+  .cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem; margin-top: 2rem;
+  }
+
+  .feat-card {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1.5rem;
+    transition: all 0.3s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+
+  .feat-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 0%, rgba(26,86,255,0.12), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .feat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(26,86,255,0.4);
+  }
+  .feat-card:hover::before { opacity: 1; }
+
+  .feat-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(26,86,255,0.18);
+    border: 0.5px solid rgba(26,86,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; margin-bottom: 1rem;
+  }
+
+  .feat-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem;
+  }
+
+  .feat-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  
+  .pills-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+
+  .pill {
+    padding: 0.45rem 1rem; border-radius: 99px; font-size: 0.8rem;
+    border: 0.5px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.05);
+    transition: all 0.2s; cursor: default;
+  }
+  .pill:hover {
+    border-color: var(--blue); color: #fff;
+    background: rgba(26,86,255,0.12); transform: scale(1.05);
+  }
+  .pill.hot {
+    border-color: rgba(255,79,94,0.4);
+    color: #ff8591; background: rgba(255,79,94,0.08);
+  }
+
+  .hint {
+    font-size: 0.78rem; color: rgba(255,255,255,0.3); margin-top: 0.8rem;
+  }
+
+  
+  .apply-section {
+    background: rgba(26,86,255,0.04);
+    border-radius: 20px; margin: 2rem; padding: 4rem 2rem;
+  }
+
+  .apply-header { text-align: center; margin-bottom: 2rem; }
+  .apply-header .section-label {
+    display: flex; justify-content: center;
+  }
+  .apply-header .section-title {
+    max-width: 100%; text-align: center; margin: 0 auto;
+  }
+  .apply-sub {
+    color: rgba(255,255,255,0.45);
+    margin-top: 0.6rem; font-size: 0.88rem;
+  }
+
+  .form-wrap {
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 2.5rem;
+    max-width: 520px; margin: 0 auto;
+  }
+
+  .form-group { margin-bottom: 1rem; }
+
+  .form-group label {
+    display: block; font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 6px; letter-spacing: 0.04em;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    border-radius: 10px; color: #fff;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    padding: 0.75rem 1rem; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--blue);
+    background: rgba(26,86,255,0.08);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  .form-group select option { background: #1a1a2e; color: #fff; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  .submit-btn {
+    width: 100%; background: var(--blue); color: #fff; border: none;
+    padding: 0.9rem; border-radius: 10px; font-size: 0.95rem;
+    font-weight: 500; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: all 0.2s; margin-top: 0.5rem;
+  }
+  .submit-btn:hover {
+    background: var(--blue-dark); transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(26,86,255,0.35);
+  }
+
+  .success-msg { display: none; text-align: center; padding: 2rem; }
+  .success-icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .success-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 800;
+  }
+  .success-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.88rem; margin-top: 0.4rem;
+  }
+  .reset-btn {
+    display: inline-block; margin-top: 1.5rem;
+    background: transparent; color: rgba(255,255,255,0.7);
+    border: 0.5px solid rgba(255,255,255,0.2);
+    padding: 0.8rem 1.8rem; border-radius: 99px;
+    font-size: 0.95rem; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .reset-btn:hover {
+    border-color: rgba(255,255,255,0.5); color: #fff;
+  }
+
+  
+  footer {
+    border-top: 0.5px solid rgba(255,255,255,0.07);
+    padding: 2rem;
+    display: flex; justify-content: space-between;
+    align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .footer-logo span { color: var(--blue); }
+
+  .footer-contact { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+  .footer-contact a { color: rgba(26,86,255,0.8); text-decoration: none; }
+
+  
+  @media (max-width: 640px) {
+    .split { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="progress-bar" id="pbar"></div>
+
+
+<nav>
+  <div class="nav-logo">cognifyz<span>.</span></div>
+  <div class="nav-links">
+    <a onclick="goTo('about')">About</a>
+    <a onclick="goTo('highlights')">Program</a>
+    <a onclick="goTo('apply')">Apply</a>
+  </div>
+  <button class="nav-cta" onclick="goTo('apply')">Apply now →</button>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Now Accepting Applications
+  </div>
+
+  <h1>Launch your dev career <span>the real way.</span></h1>
+
+  <p class="hero-sub">
+    Work on live projects, ship production code, and grow under senior
+    mentorship at Cognifyz Technologies.
+  </p>
+
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="goTo('apply')">Apply for free →</button>
+    <button class="btn-secondary" onclick="goTo('about')">Learn more</button>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-n">1–3</div>
+      <div class="stat-l">months</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-n">100%</div>
+      <div class="stat-l">remote</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-n">Free</div>
+      <div class="stat-l">to apply</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT SPLIT -->
+<div class="split" id="about">
+  <div class="about-text">
+    <div class="section-label">About the program</div>
+    <div class="section-title">Real projects. Real impact. Real experience.</div>
+    <p>
+      This isn't a tutorial farm. You'll collaborate with actual engineering
+      teams, contribute to real codebases, and walk away with a portfolio
+      you're proud of — plus a verified certificate from Cognifyz.
+    </p>
+    <div class="duration-badge">
+      <div>
+        <div class="dur-n">1–3</div>
+        <div class="dur-l">month duration</div>
+      </div>
+      <div class="dur-divider"></div>
+      <div>
+        <div class="dur-n">Flex</div>
+        <div class="dur-l">schedule</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-month">Month 1</div>
+        <div class="tl-title">Onboard &amp; build</div>
+        <div class="tl-desc">Setup, codebase orientation, first feature shipped</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-month">Month 2</div>
+        <div class="tl-title">Ship &amp; iterate</div>
+        <div class="tl-desc">Own a feature end-to-end with mentor code review</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left">
+        <div class="tl-dot"></div>
+        <div class="tl-line"></div>
+      </div>
+      <div class="tl-content">
+        <div class="tl-month">Month 3</div>
+        <div class="tl-title">Lead &amp; present</div>
+        <div class="tl-desc">Demo your work, get certified, build your network</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+
+<section class="section" id="highlights">
+  <div class="section-label">Program highlights</div>
+  <div class="section-title">What you'll get</div>
+
+  <div class="cards-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🚀</div>
+      <div class="feat-title">Ship to production</div>
+      <div class="feat-desc">Your code goes live. Not a sandbox — an actual product used by real people.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🧠</div>
+      <div class="feat-title">1-on-1 mentorship</div>
+      <div class="feat-desc">Weekly syncs with senior engineers who give honest, actionable feedback.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📜</div>
+      <div class="feat-title">Verified certificate</div>
+      <div class="feat-desc">A Cognifyz-issued certificate linked to your actual commits and contributions.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌐</div>
+      <div class="feat-title">Remote-first</div>
+      <div class="feat-desc">Work from anywhere in India. Async-friendly with structured check-ins.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2.5rem;">
+    <div class="section-label">Tech stack</div>
+    <div class="pills-row">
+      <span class="pill">HTML5</span>
+      <span class="pill">CSS3</span>
+      <span class="pill">JavaScript</span>
+      <span class="pill hot">React</span>
+      <span class="pill">Git &amp; GitHub</span>
+      <span class="pill">REST APIs</span>
+      <span class="pill hot">Node.js</span>
+      <span class="pill">Figma basics</span>
+    </div>
+    <p class="hint">🔥 Hot skills = bonus but not required</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+
+<section class="apply-section" id="apply">
+  <div class="apply-header">
+    <div class="section-label">Apply now</div>
+    <div class="section-title">Ready to build something real?</div>
+    <p class="apply-sub">Takes 2 minutes. No fees. No fluff.</p>
+  </div>
+
+  <div class="form-wrap" id="formWrap">
+    <div class="form-row">
+      <div class="form-group">
+        <label>First name</label>
+        <input type="text" id="fname" placeholder="Arjun">
+      </div>
+      <div class="form-group">
+        <label>Last name</label>
+        <input type="text" id="lname" placeholder="Kumar">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email address</label>
+      <input type="email" id="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Preferred duration</label>
+      <select id="duration">
+        <option value="">Select duration</option>
+        <option>1 month</option>
+        <option>2 months</option>
+        <option>3 months</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Why do you want to join?</label>
+      <textarea id="why" placeholder="Tell us what excites you about this program..."></textarea>
+    </div>
+    <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+      Submit application →
+    </button>
+  </div>
+
+  <div class="success-msg" id="successMsg">
+    <div class="success-icon">✅</div>
+    <div class="success-title">Application submitted!</div>
+    <div class="success-sub">We'll be in touch within 48 hours. Keep building things.</div>
+    <button class="reset-btn" onclick="resetForm()">Submit another</button>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-logo">cognifyz<span>.</span></div>
+  <div class="footer-contact">
+    <a href="mailto:hr@cognifyz.com">hr@cognifyz.com</a>
+    &nbsp;·&nbsp; +91 98765 43210
+  </div>
+</footer>
+
+<script>
+  
+  function goTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ── Scroll progress bar ── */
+  window.addEventListener('scroll', function () {
+    const pct =
+      window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+    document.getElementById('pbar').style.width = pct + '%';
+  });
+
+  
+  document.querySelectorAll('.feat-card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      const r = card.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width  - 0.5) * 10;
+      const y = ((e.clientY - r.top)  / r.height - 0.5) * -10;
+      card.style.transform  = 'translateY(-4px) rotateX(' + y + 'deg) rotateY(' + x + 'deg)';
+      card.style.transition = 'transform 0.1s';
+    });
+    card.addEventListener('mouseleave', function () {
+      card.style.transform  = '';
+      card.style.transition = 'transform 0.4s';
+    });
+  });
+
+  
+  function handleSubmit() {
+    var btn = document.getElementById('submitBtn');
+    btn.textContent  = 'Sending...';
+    btn.style.opacity = '0.7';
+    setTimeout(function () {
+      document.getElementById('formWrap').style.display  = 'none';
+      var sm = document.getElementById('successMsg');
+      sm.style.display    = 'block';
+      sm.style.animation  = 'fadeUp 0.5s ease';
+      btn.textContent     = 'Submit application →';
+      btn.style.opacity   = '1';
+    }, 1000);
+  }
+
+  function resetForm() {
+    document.getElementById('formWrap').style.display  = 'block';
+    document.getElementById('successMsg').style.display = 'none';
+    ['fname', 'lname', 'email', 'duration', 'why'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+  }
+</script>
+
+</body>
+</html>
